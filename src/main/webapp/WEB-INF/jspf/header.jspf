@@ -1,0 +1,35 @@
+<%-- Requer, antes do include: String titulo, String ativo. --%>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%=Web.esc(titulo)%> · Inventário</title>
+<link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css">
+</head>
+<body>
+<header class="topo">
+  <span class="marca">📦 Inventário</span>
+  <nav>
+<%
+String[][] _menu = {{"home.jsp","Home"},{"fornecedores.jsp","Fornecedores"},{"inventario.jsp","Inventário"},
+                    {"produtos.jsp","Produtos"},{"categorias.jsp","Categorias"}};
+for (String[] _m : _menu) {
+%>    <a href="<%=_m[0]%>"<%=_m[0].equals(ativo) ? " class='ativo'" : ""%>><%=_m[1]%></a>
+<% } %>
+  </nav>
+  <span class="usuario"><%=Web.esc(session.getAttribute("usuario"))%> (<%=Web.esc(session.getAttribute("perfil"))%>)
+    <form method="post" action="login.jsp" class="inline"><%=Web.csrfField(session)%>
+      <input type="hidden" name="acao" value="sair"><button class="link">Sair</button></form>
+  </span>
+</header>
+<main>
+<%
+String _ft = (String) session.getAttribute("flashTipo");
+if (_ft != null) {
+%><div class="flash <%=Web.esc(_ft)%>"><%=Web.esc(session.getAttribute("flashMsg"))%></div>
+<%
+    session.removeAttribute("flashTipo");
+    session.removeAttribute("flashMsg");
+}
+%>
