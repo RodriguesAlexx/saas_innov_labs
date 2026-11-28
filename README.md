@@ -2,6 +2,8 @@
 
 Serviço simples de **controle de inventário** para pequenas e médias empresas, com **autenticação, autorização e controle de sessão**.
 
+**Desenvolvedores/donos:** Ana Beatriz Rodrigues de Melo [ana.rmelo@aluno.impacta.edu.br](mailto:ana.rmelo@aluno.impacta.edu.br), Lucas Rodrigues Melo [lucas.2500289@aluno.impacta.edu.br](mailto:lucas.2500289@aluno.impacta.edu.br) e Thais Yosely Cocarico Amaru [thais.amaru@aluno.impacta.edu.br](mailto:thais.amaru@aluno.impacta.edu.br)
+
 **Stack:** VMware Workstation 17 · Ubuntu Server 26.04 LTS · MySQL 8.4 · Tomcat 10.1 (Jakarta EE 10) · JSP/Servlet/JDBC · Java 17+.
 
 > Evolução do projeto *Software As A Service Infrastructure – a mini version*: o fluxo `index → login → página protegida`,
